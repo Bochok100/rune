@@ -355,6 +355,9 @@ async def cmd_allow_ritual(message: Message, command: CommandObject):
     save_db(db)
     if mode == "unlimited":
         text = f"🔮 Безлимит обрядов включён для `{target_id}`."
+        trial_end = datetime.fromisoformat(data.get("trial_end", now.isoformat()))
+        if now >= trial_end:
+            text += f"\n\n⚠️ Это включает только частоту обрядов. Для активации доступа используйте `/grant {target_id} <дни>`."
     elif mode == "off":
         text = f"🔮 Безлимит выключен для `{target_id}`. Снова пауза 12 часов."
     else:
@@ -656,8 +659,17 @@ async def cmd_start(message: Message, state: FSMContext, command: CommandObject)
     await state.clear()
     caption = get_greeting_text(db[user_id], now)
     
-    if animation_file("gif1_v2.mp4"):
-        await send_cached_animation(message, "gif1_v2.mp4", caption=caption, reply_markup=get_main_menu_kb())
+    try:
+        start_animation = animation_file("gif1_v2.mp4")
+    except Exception:
+        logging.exception("Не удалось подготовить стартовую анимацию для пользователя %s; отправляю текстовое меню", user_id)
+        start_animation = None
+    if start_animation:
+        try:
+            await send_cached_animation(message, start_animation, caption=caption, reply_markup=get_main_menu_kb())
+        except Exception:
+            logging.exception("Не удалось отправить стартовую анимацию пользователю %s; отправляю текстовое меню", user_id)
+            await send_html(message.answer, text=caption, reply_markup=get_main_menu_kb())
     else:
         await send_html(message.answer, text=caption, reply_markup=get_main_menu_kb())
     await message.answer("👇 Для начала работы используйте меню ниже:", reply_markup=get_bottom_kb())
