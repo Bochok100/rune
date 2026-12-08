@@ -239,7 +239,7 @@ def get_bottom_kb():
         keyboard=[
             [
                 KeyboardButton(text="🔮 Начать обряд"),
-                KeyboardButton(text="🕯 Подготовка", web_app=WebAppInfo(url="https://Bochok100.github.io/rune/prep.html"))
+                KeyboardButton(text="🕯 Подготовка", web_app=WebAppInfo(url="https://Bochok100.github.io/rune/prep.html?v=2"))
             ],
             [
                 KeyboardButton(text="💬 Отзывы", web_app=WebAppInfo(url="https://Bochok100.github.io/rune/reviews.html")),
