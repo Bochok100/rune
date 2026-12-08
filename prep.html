@@ -21,10 +21,6 @@
         #schema-img { max-width: 100%; max-height: 90vh; border-radius: 12px; }
         .close-hint { position: absolute; bottom: 30px; color: white; opacity: 0.7; font-size: 14px; }
 
-        .form-group { text-align: left; margin-bottom: 12px; }
-        label { display: block; font-size: 13px; color: var(--tg-theme-hint-color, #888); margin-bottom: 4px; }
-        input, select, textarea { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background-color: var(--tg-theme-bg-color, #1a1a1a); color: var(--tg-theme-text-color, #ffffff); box-sizing: border-box; font-size: 14px; }
-        input:focus, select:focus, textarea:focus { border-color: var(--tg-theme-button-color, #5288c1); outline: none; }
     </style>
 </head>
 <body>
@@ -47,32 +43,7 @@
 
         <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 20px; padding-top: 10px;">
             <h2>🛒 Заказать готовые палочки</h2>
-            <p style="text-align: left; font-size: 13px; color: var(--tg-theme-hint-color, #aaa); margin-bottom: 15px;">Заполните форму заявки. Мы свяжемся с вами для подтверждения деталей и оплаты.</p>
-            
-            <div class="form-group">
-                <label>Ваше Имя и Фамилия</label>
-                <input type="text" id="fio" placeholder="Иван Иванов">
-            </div>
-            
-            <div class="form-group">
-                <label>Номер телефона</label>
-                <input type="tel" id="phone" placeholder="+7 (999) 000-00-00">
-            </div>
-            
-            <div class="form-group">
-                <label>Способ получения</label>
-                <select id="delivery" onchange="toggleAddress()">
-                    <option value="pickup">Самовывоз (400 руб)</option>
-                    <option value="shipping">С доставкой по центру (600 руб)</option>
-                </select>
-            </div>
-            
-            <div class="form-group" id="address-block" style="display: none;">
-                <label>Адрес доставки</label>
-                <textarea id="address" rows="2" placeholder="г. Якутск, ул. Ленина, д. 1, кв. 5"></textarea>
-            </div>
-            
-            <button class="btn-btn" onclick="sendOrder()">💳 Заказать</button>
+            <p style="text-align: left; font-size: 14px;">Чтобы заказать готовые палочки, обратитесь в поддержку: <a href="https://t.me/DaayaKh" target="_blank" rel="noopener noreferrer" style="color: var(--tg-theme-link-color, #5288c1);">@DaayaKh</a>.</p>
         </div>
     </div>
 
@@ -94,38 +65,6 @@
             document.getElementById('schema-modal').style.display = 'none';
         }
 
-        function toggleAddress() {
-            const delivery = document.getElementById('delivery').value;
-            document.getElementById('address-block').style.display = delivery === 'shipping' ? 'block' : 'none';
-        }
-
-        function sendOrder() {
-            const fio = document.getElementById('fio').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const deliveryValue = document.getElementById('delivery').value;
-            const address = document.getElementById('address').value.trim();
-
-            if (!fio || !phone) {
-                alert("Пожалуйста, заполните Имя и Номер телефона.");
-                return;
-            }
-
-            const price = deliveryValue === 'pickup' ? 400 : 600;
-            const deliveryText = deliveryValue === 'pickup' ? "Самовывоз" : "С доставкой по центру";
-
-            const orderData = {
-                type: "order_sticks",
-                fio: fio,
-                phone: phone,
-                delivery: deliveryText,
-                address: deliveryValue === 'shipping' ? address : "-",
-                price: price
-            };
-
-            // Отправляем данные боту для оплаты
-            tg.sendData(JSON.stringify(orderData));
-            tg.close();
-        }
     </script>
 </body>
 </html>
